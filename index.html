@@ -67,12 +67,12 @@
   nav.nav-links a:hover{color:#fff;}
   .nav-right{display:flex;align-items:center;gap:14px;}
   .lang-switch{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:3px;padding:2px;}
-  .lang-switch button{
+  .lang-switch a{
     font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;
     background:transparent;border:none;color:#9db2c1;padding:5px 8px;border-radius:2px;
-    cursor:default;
+    text-decoration:none;
   }
-  .lang-switch button.active{background:var(--amber);color:var(--ink);font-weight:600;}
+  .lang-switch a.active{background:var(--amber);color:var(--ink);font-weight:600;}
   .btn{
     display:inline-block;
     font-family:'IBM Plex Mono',monospace;
@@ -340,9 +340,9 @@
     </nav>
     <div class="nav-right">
       <div class="lang-switch">
-        <button type="button" class="active">EN</button>
-        <button type="button">SK</button>
-        <button type="button">CZ</button>
+        <a href="index.html" class="active">EN</a>
+        <a href="index-cz.html">CZ</a>
+        <a href="index-sk.html">SK</a>
       </div>
       <a class="btn" href="#contact">Request a quote</a>
     </div>
