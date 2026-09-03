@@ -294,6 +294,37 @@
   footer .footer-brand{display:flex;align-items:center;gap:12px;}
   footer .footer-logo{height:22px;width:auto;opacity:.82;}
 
+  /* ---------- COOKIE NOTICE ---------- */
+  .cookie-bar{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:50;
+    background:var(--ink);
+    color:#dbe6ee;
+    border-top:1px solid rgba(255,255,255,.14);
+    box-shadow:0 -6px 26px rgba(0,0,0,.25);
+  }
+  .cookie-bar .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;
+    padding-top:16px;padding-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .cookie-bar p{
+    margin:0;font-size:13.5px;line-height:1.5;color:#cbd9e3;max-width:70ch;
+  }
+  .cookie-bar p a{
+  color:var(--amber);text-decoration:underline;
+}
+  .cookie-bar-actions{
+    display:flex;gap:10px;flex:none;
+  }
+  .cookie-bar .btn{padding:9px 16px;}
+  @media (max-width:640px){
+    .cookie-bar .wrap{flex-direction:column;align-items:stretch;text-align:left;}
+    .cookie-bar-actions{justify-content:flex-end;}
+  }
+
   @media (max-width:880px){
     .hero-inner{grid-template-columns:1fr; 
       padding-top: 3px; 
@@ -470,7 +501,7 @@
       <div class="price-card">
         <div class="price-tier"><span>Tier</span> 1</div>
         <div class="price-size">Up to 10,000 m²</div>
-        <div class="price-amount">€2,000</div>
+        <div class="price-amount">€1,900</div>
         <div class="price-note">5-7 working days</div>
       </div>
       <div class="price-card mid">
@@ -615,12 +646,65 @@
       <img class="footer-logo" src="images/logo.png" alt="Koranda Consulting">
       <div class="mono">© <span id="yr"></span> Lukas Koranda — Warehouse Operations Consulting</div>
     </div>
-    <div class="mono">Based in Slovakia · Available for on-site assessments across CEE</div>
+    <div class="mono">Based in Czech & Slovakia · Available for on-site assessments across CEE · <a href="privacy.html">Privacy</a> · <a href="#" id="reopenCookieBar">Cookie settings</a></div>
   </div>
 </footer>
 
+<div class="cookie-bar" id="cookieBar" style="display:none;">
+  <div class="wrap">
+    <p>
+      This site currently uses only strictly necessary technology to run, and no analytics or advertising cookies. If that changes in the future, this preference is where you'll be able to control it. See our <a href="privacy.html">Privacy Notice</a> for details.
+    </p>
+    <div class="cookie-bar-actions">
+      <a class="btn ghost" href="#" id="cookieDecline">Decline</a>
+      <a class="btn" href="#" id="cookieAccept">Accept</a>
+    </div>
+  </div>
+</div>
+
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ---------- Cookie consent banner ----------
+(function(){
+  var STORAGE_KEY = 'kc_cookie_consent'; // 'accepted' | 'declined'
+  var bar = document.getElementById('cookieBar');
+  var acceptBtn = document.getElementById('cookieAccept');
+  var declineBtn = document.getElementById('cookieDecline');
+  var reopenLink = document.getElementById('reopenCookieBar');
+
+  function getConsent(){
+    try { return localStorage.getItem(STORAGE_KEY); } catch(e){ return null; }
+  }
+  function setConsent(value){
+    try { localStorage.setItem(STORAGE_KEY, value); } catch(e){}
+  }
+  function showBar(){ bar.style.display = 'block'; }
+  function hideBar(){ bar.style.display = 'none'; }
+
+  function applyConsent(value){
+    setConsent(value);
+    hideBar();
+    // ---- Hook future scripts in here ----
+    // Example, when analytics is added later:
+    // if (value === 'accepted') { loadAnalytics(); }
+  }
+
+  if (!getConsent()) { showBar(); }
+
+  acceptBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    applyConsent('accepted');
+  });
+  declineBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    applyConsent('declined');
+  });
+  reopenLink.addEventListener('click', function(e){
+    e.preventDefault();
+    showBar();
+  });
+})();
 </script>
 </body>
 </html>
