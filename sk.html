@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lukas Koranda — Warehouse Operations Consultant</title>
+<title>Lukas Koranda — Konzultant skladových prevádzok</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -208,12 +208,12 @@
   .route-desc{font-size:14px;color:var(--text-soft);margin-top:6px;max-width:52ch;}
 
   /* ---------- PRICING ---------- */
-  .price-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;}
+  .price-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
   .price-card{
   background:#fff;
   border:1px solid var(--amber);
   border-radius:3px;
-  padding:20px 16px;
+  padding:20px 14px;
   display:flex;
   flex-direction:column;
   gap:10px;
@@ -221,10 +221,15 @@
   box-shadow:0 6px 26px rgba(242,167,59,.16);
 }
   .price-tier{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-soft);}
-  .price-size{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14.5px;color:var(--ink);}
+  .price-size{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;white-space:nowrap;color:var(--ink);}
   .price-amount{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:var(--ink);}
   .price-amount span{font-size:14px;font-weight:500;color:var(--text-soft);}
   .price-note{font-size:12px;color:var(--text-soft);}
+  .price-scope{
+    margin-top:22px;font-size:15px;color:var(--text);
+    background:#fff;border-left:3px solid var(--amber);padding:14px 16px;
+  }
+  .price-scope strong{color:var(--ink);}
   .assessment-footnote{
     margin-top:18px;font-size:13.5px;color:var(--text-soft);
     border-left:3px solid var(--text-soft);padding-left:14px;
@@ -287,6 +292,7 @@
     text-transform:uppercase;color:var(--text-soft);width:64px;flex:none;
   }
   .contact-cta{display:flex;flex-direction:column;gap:10px;}
+  .contact-cta .btn{text-align:center;}
 
   footer{padding:30px 0;border-top:1px solid #e2ddd0;}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-soft);flex-wrap:wrap;gap:8px;}
@@ -323,6 +329,10 @@
   @media (max-width:640px){
     .cookie-bar .wrap{flex-direction:column;align-items:stretch;text-align:left;}
     .cookie-bar-actions{justify-content:flex-end;}
+  }
+
+  @media (max-width:1100px){
+    .price-cards{grid-template-columns:repeat(3,1fr);}
   }
 
   @media (max-width:880px){
@@ -364,10 +374,10 @@
   <div class="wrap">
     <div class="nav-brand"><span class="dot"></span>LUKAS KORANDA — OPS CONSULTING</div>
     <nav class="nav-links">
-      <a href="#track-record">Track record</a>
-      <a href="#assessment">assessment</a>
-      <a href="#improvement">Improvement</a>
-      <a href="#contact">Contact</a>
+      <a href="#track-record">Skúsenosti</a>
+      <a href="#assessment">Audit</a>
+      <a href="#improvement">Zlepšenie</a>
+      <a href="#contact">Kontakt</a>
     </nav>
     <div class="nav-right">
       <div class="lang-switch">
@@ -375,7 +385,7 @@
         <a href="cz.html">CZ</a>
         <a href="sk.html" class="active">SK</a>
       </div>
-      <a class="btn" href="#contact">Request a quote</a>
+      <a class="btn" href="#contact">Konzultácia zdarma</a>
     </div>
   </div>
 </header>
@@ -385,25 +395,26 @@
   <div class="wrap hero-inner">
     <img class="hero-logo-mobile" src="images/logo-white.png" alt="Koranda Consulting">
     <div>
-      <div class="eyebrow">Warehouse &amp; Operations Consulting</div>
-      <h1>Find what's costing your operation money — <em>then fix it.</em></h1>
-      <p class="lede">I assess warehouse and depot operations, flag exactly where efficiency is leaking, and -- if you want -- lead the improvement project myself. You only pay for that second part if it saves you money.</p>
+      <div class="eyebrow">Poradenstvo pre sklady a logistiku</div>
+      <h1>Zistím, kde vaša prevádzka prichádza o peniaze — <em>a napravím to.</em></h1>
+      <p class="lede">Preverím prevádzku vášho skladu alebo depa, presne ukážem, kde strácate efektivitu, a ak budete chcieť, sám povediem aj projekt zlepšenia. Za túto druhú časť zaplatíte len vtedy, keď vám ušetrí peniaze.</p>
       <div class="hero-ctas">
-        <a class="btn" href="#assessment">See assessment pricing</a>
-        <a class="btn ghost" href="#improvement">How the success fee works</a>
+        <a class="btn" href="#contact">Dohodnúť hodinovú konzultáciu zdarma</a>
+        <a class="btn ghost" href="#assessment">Cenník auditu</a>
+        <a class="btn ghost" href="#improvement">Ako funguje odmena z úspor</a>
       </div>
       <div class="stat-row">
         <div>
-          <div class="stat-num">10+ yrs</div>
-          <div class="stat-label">Warehouse &amp; depot ops</div>
+          <div class="stat-num">10+ rokov</div>
+          <div class="stat-label">V skladoch a depách</div>
         </div>
         <div>
           <div class="stat-num">300+</div>
-          <div class="stat-label">Staff led at peak</div>
+          <div class="stat-label">Vedených ľudí v špičke</div>
         </div>
         <div>
           <div class="stat-num">5</div>
-          <div class="stat-label">Strong Brands: Amazon, Lidl, CEVA, Packeta, Hopi</div>
+          <div class="stat-label">Silných značiek: Amazon, Lidl, CEVA, Packeta, Hopi</div>
         </div>
       </div>
     </div>
@@ -429,14 +440,14 @@
           <rect x="242" y="194" width="140" height="18" fill="none"/>
         </g>
         <rect x="418" y="66" width="78" height="80" fill="none" stroke="#f2a73b" stroke-width="1.4"/>
-        <text x="457" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#f2a73b">OFFICE</text>
+        <text x="457" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#f2a73b">KANCELÁRIA</text>
         <g stroke="#f2a73b" stroke-width="2.4">
           <line x1="90" y1="340" x2="112" y2="340"/>
           <line x1="130" y1="340" x2="152" y2="340"/>
           <line x1="170" y1="340" x2="192" y2="340"/>
           <line x1="210" y1="340" x2="232" y2="340"/>
         </g>
-        <text x="161" y="362" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#f2a73b" letter-spacing="1">DOCK DOORS</text>
+        <text x="161" y="362" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#f2a73b" letter-spacing="1">NAKLADACIE RAMPY</text>
         <line x1="40" y1="24" x2="520" y2="24" stroke="#cfe0ec" stroke-width="1"/>
         <line x1="40" y1="18" x2="40" y2="30" stroke="#cfe0ec" stroke-width="1"/>
         <line x1="520" y1="18" x2="520" y2="30" stroke="#cfe0ec" stroke-width="1"/>
@@ -446,7 +457,7 @@
         <line x1="12" y1="340" x2="24" y2="340" stroke="#cfe0ec" stroke-width="1"/>
         <text x="10" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#cfe0ec" transform="rotate(-90 10 192)">98 m</text>
       </svg>
-      <div class="blueprint-caption">Every assessment starts with a walkthrough of the shop floor.</div>
+      <div class="blueprint-caption">Každý audit sa začína obhliadkou prevádzky.</div>
     </div>
   </div>
 </section>
@@ -454,13 +465,13 @@
 <section id="track-record">
   <div class="wrap">
     <div class="section-head">
-      <h2>Real operations experience, not just theory</h2>
-      <p>Every recommendation I make has been tested against real P&amp;L and KPI board first, not just read in a case study. I have proven experience driving real savings and optimization within top-tier companies on the market.</p>
+      <h2>Skutočné skúsenosti z prevádzky, nielen teória</h2>
+      <p>Každé moje odporúčanie najprv obstálo v praxi, na skutočných hospodárskych výsledkoch a KPI, nie je len vyčítané z prípadovej štúdie. Mám preukázateľné skúsenosti s dosahovaním reálnych úspor a optimalizáciou v popredných spoločnostiach na trhu.</p>
     </div>
     <div class="about-grid">
       <div>
-        <p>I've spent the last decade inside warehouses and last-mile operations: running shifts, then depots, then whole regions across e-commerce, retail, and 3PL environments. I've built the KPI boards, rewritten the SOPs, led successful projects, built teams, changed layouts, and stood on the shopfloor at 5 am or 11 pm when a layout change didn't work the way the spreadsheet said it would, just to make it right. </p>
-        <p>That's the perspective I bring into a consulting engagement: I know which "quick wins" are real and which ones just move the problem to a different shift. My background in competitive sport also means I'm driven to never leave performance on the table, if there's a gap between current and possible, I want to find it.</p>
+        <p>Posledných desať rokov som strávil v skladoch a v doručovaní na poslednej míli: viedol som zmeny, potom depá a napokon celé regióny v e-commerce, maloobchode aj 3PL logistike. Zavádzal som KPI tabule, prepisoval pracovné postupy (SOP), viedol úspešné projekty, budoval tímy a menil layouty. A keď zmena layoutu nefungovala tak, ako sľubovala tabuľka, stál som na hale o piatej ráno aj o jedenástej večer, kým to nebolo v poriadku.</p>
+        <p>Práve tento pohľad prinášam aj do poradenstva: viem, ktoré „rýchle riešenia“ naozaj fungujú a ktoré len presunú problém na inú zmenu. Venoval som sa súťažnému športu, a tak nerád nechávam výkon nevyužitý. Ak je medzi súčasným a možným stavom rozdiel, chcem ho nájsť.</p>
       </div>
       <div class="route">
         <div class="route-item">
@@ -485,7 +496,7 @@
 
 <div class="dim-divider">
   <div class="wrap">
-    <span class="tag mono">01 — THE ASSESSMENT</span>
+    <span class="tag mono">01 — AUDIT</span>
     <div class="dim-line"></div>
   </div>
 </div>
@@ -493,55 +504,65 @@
 <section id="assessment">
   <div class="wrap">
     <div class="section-head">
-      <h2>A structured assessment of your operation</h2>
-      <p>I walk the floor, review your team, safety, data, and processes against what I've seen work at scale, and hand you a clear, prioritized report, no vague "recommendations," just findings tied to specific corrective actions. Things that will actually save money in the future. My assessment is suitable for operations of any size. It’s not just about heavy automation or huge investments. Sometimes even a simple solution can unlock massive success.</p>
+      <h2>Štruktúrovaný audit vašej prevádzky</h2>
+      <p>Prejdem prevádzku, preverím tím, bezpečnosť, dáta aj procesy a porovnám ich s tým, čo sa mi osvedčilo vo veľkých prevádzkach. Dostanete prehľadnú správu zoradenú podľa priorít: žiadne vágne „odporúčania“, len zistenia s konkrétnymi nápravnými krokmi, ktoré vám v budúcnosti skutočne ušetria peniaze. Audit je vhodný pre prevádzky akejkoľvek veľkosti. Nejde len o rozsiahlu automatizáciu či obrovské investície. Niekedy prinesie veľký úspech aj jednoduché riešenie.</p>
     </div>
 
     <div class="price-cards">
       <div class="price-card">
-        <div class="price-tier"><span>Tier</span> 1</div>
-        <div class="price-size">Up to 10,000 m²</div>
-        <div class="price-amount">€1,900</div>
-        <div class="price-note">5-7 working days</div>
+        <div class="price-tier">Starter</div>
+        <div class="price-size">Do 3 000 m²</div>
+        <div class="price-amount">1 000 €</div>
+        <div class="price-note">3–4 pracovné dni</div>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Úroveň 1</div>
+        <div class="price-size">3 000–10 000 m²</div>
+        <div class="price-amount">1 900 €</div>
+        <div class="price-note">5–7 pracovných dní</div>
       </div>
       <div class="price-card mid">
-        <div class="price-tier"><span>Tier</span> 2</div>
-        <div class="price-size">10,000 – 30,000 m²</div>
-        <div class="price-amount">€2,500</div>
-        <div class="price-note">7-8 working days</div>
+        <div class="price-tier">Úroveň 2</div>
+        <div class="price-size">10 000–30 000 m²</div>
+        <div class="price-amount">2 500 €</div>
+        <div class="price-note">7–8 pracovných dní</div>
       </div>
       <div class="price-card">
-        <div class="price-tier"><span>Tier</span> 3</div>
-        <div class="price-size">30,000 – 50,000 m²</div>
-        <div class="price-amount">€3,500</div>
-        <div class="price-note">8-10 working days</div>
+        <div class="price-tier">Úroveň 3</div>
+        <div class="price-size">30 000–50 000 m²</div>
+        <div class="price-amount">3 500 €</div>
+        <div class="price-note">8–10 pracovných dní</div>
       </div>
       <div class="price-card">
-        <div class="price-tier"><span>Tier</span> 4</div>
-        <div class="price-size">50,000 – 75,000 m²</div>
-        <div class="price-amount">€4,500</div>
-        <div class="price-note">10-12 working days</div>
+        <div class="price-tier">Úroveň 4</div>
+        <div class="price-size">50 000–75 000 m²</div>
+        <div class="price-amount">4 500 €</div>
+        <div class="price-note">10–12 pracovných dní</div>
       </div>
       <div class="price-card">
-        <div class="price-tier"><span>Tier</span> 5</div>
-        <div class="price-size">Above 75,000 m²</div>
-        <div class="price-amount">€5,500</div>
-        <div class="price-note">12-15 working days</div>
+        <div class="price-tier">Úroveň 5</div>
+        <div class="price-size">Nad 75 000 m²</div>
+        <div class="price-amount">5 500 €</div>
+        <div class="price-note">12–15 pracovných dní</div>
       </div>
+    </div>
+
+    <div class="price-scope">
+      <strong>Uvedené ceny platia pre audit prevádzky skladu alebo depa.</strong> Máte e-shop alebo iný maloobchod a potrebujete preveriť svoje procesy? Cenu stanovíme individuálne po <a href="#contact">prvej konzultácii, ktorá je zadarmo</a>.
     </div>
 
     <div class="assessment-footnote">
-      Pricing and workload estimations are based on operational floor area and cover the on-site assessment and a comprehensive written report. If needed, travel costs are added on top, and accommodation may be added for sites that require an overnight stay.
+      Ceny a odhad rozsahu práce vychádzajú z prevádzkovej plochy a zahŕňajú audit na mieste aj podrobnú písomnú správu. V prípade potreby sa k cene pripočítavajú cestovné náklady a pri prevádzkach, kde je nutné prenocovať, prípadne aj ubytovanie.
     </div>
 
     <div class="deliverable-list">
-      <h3>What you get</h3>
+      <h3>Čo dostanete</h3>
       <ul>
-	<li>Pre-assessment call to settle all necessary details, information and timing</li>
-        <li>An on-site detailed walkthrough of your operation, system, safety, layout, workflow and team</li>
-        <li>Review of relevant KPIs, throughput and staffing data</li>
-        <li>A written findings report ranking issues by impact</li>
-        <li>Specific, actionable corrective steps for each finding — not general advice</li>
+	<li>Úvodný hovor pred auditom, na ktorom si ujasníme všetky podrobnosti, podklady a termín</li>
+        <li>Podrobnú obhliadku na mieste: prevádzka, systém, bezpečnosť, layout, pracovné postupy a tím</li>
+        <li>Vyhodnotenie dôležitých KPI, priepustnosti a údajov o obsadení zmien</li>
+        <li>Písomnú správu so zisteniami zoradenými podľa dosahu</li>
+        <li>Konkrétne a uskutočniteľné nápravné kroky ku každému zisteniu, nie všeobecné rady</li>
       </ul>
     </div>
   </div>
@@ -549,7 +570,7 @@
 
 <div class="dim-divider">
   <div class="wrap">
-    <span class="tag mono">02 — THE IMPROVEMENT</span>
+    <span class="tag mono">02 — ZLEPŠENIE</span>
     <div class="dim-line"></div>
   </div>
 </div>
@@ -557,44 +578,44 @@
 <section id="improvement">
   <div class="wrap">
     <div class="section-head">
-      <h2>If you want me to lead the fix, too</h2>
-      <p>Some findings are worth implementing properly, not just handing to an internal team already stretched thin. I can lead that project myself — and I only get paid if it actually saves you money.</p>
+      <h2>Chcete, aby som viedol aj nápravu?</h2>
+      <p>Niektoré zistenia si zaslúžia poriadnu realizáciu, nielen odovzdanie internému tímu, ktorý už teraz nestíha. Takýto projekt môžem viesť sám — a zaplatíte mi len vtedy, keď vám skutočne ušetrí peniaze.</p>
     </div>
     <div class="success-block">
       <div class="quote-card">
         <div class="inner">
-          <div class="quote-pct">15%</div>
-          <div class="quote-line">of the annual savings I prove out — charged only once, after real savings are verified.</div>
-          <div class="quote-sub">NO PROVEN SAVINGS → NO FEE. NOT A DAY RATE, NOT A RETAINER.</div>
+          <div class="quote-pct">15 %</div>
+          <div class="quote-line">z preukázanej ročnej úspory — účtujem iba raz, až po overení skutočných úspor.</div>
+          <div class="quote-sub">BEZ PREUKÁZANÝCH ÚSPOR → BEZ ODMENY. ŽIADNA DENNÁ SADZBA ANI PAUŠÁL.</div>
         </div>
       </div>
       <div class="steps">
         <div class="step">
           <div class="step-num">1</div>
           <div>
-            <div class="step-title">We agree the baseline</div>
-            <div class="step-desc">Before starting, we fix the current-state numbers the improvement will be measured against.</div>
+            <div class="step-title">Dohodneme sa na východiskovom stave</div>
+            <div class="step-desc">Pred začiatkom stanovíme aktuálne hodnoty, voči ktorým budeme zlepšenie merať.</div>
           </div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
           <div>
-            <div class="step-title">I lead the implementation</div>
-            <div class="step-desc">Working with your team on the ground to put the corrective actions into practice.</div>
+            <div class="step-title">Povediem realizáciu</div>
+            <div class="step-desc">Priamo v prevádzke s vaším tímom zavediem nápravné kroky do praxe.</div>
           </div>
         </div>
         <div class="step">
           <div class="step-num">3</div>
           <div>
-            <div class="step-title">We measure the result</div>
-            <div class="step-desc">Savings are verified against the agreed baseline over an agreed period.</div>
+            <div class="step-title">Zmeriame výsledok</div>
+            <div class="step-desc">Úspory overíme oproti dohodnutému východiskovému stavu za dohodnuté obdobie.</div>
           </div>
         </div>
         <div class="step">
           <div class="step-num">4</div>
           <div>
-            <div class="step-title">You pay 15% of what's proven — or nothing</div>
-            <div class="step-desc">If the numbers don't move, the project has cost you nothing beyond the initial assessment.</div>
+            <div class="step-title">Zaplatíte 15 % z preukázanej úspory — alebo nič</div>
+            <div class="step-desc">Ak sa čísla nepohnú, projekt vás nestál nič navyše okrem úvodného auditu.</div>
           </div>
         </div>
       </div>
@@ -605,12 +626,12 @@
 <section class="why">
   <div class="wrap">
     <div class="why-col">
-      <div class="why-tag">Why structured this way</div>
-      <h2>One paid step. One free-if-it-fails step.</h2>
+      <div class="why-tag">Prečo práve takto</div>
+      <h2>Jeden platený krok. Druhý zadarmo, ak nevyjde.</h2>
     </div>
     <div class="why-col">
-      <p>The assessment carries a fee because it takes real time on-site and produces a concrete deliverable regardless of what happens next — that work has value whether or not you act on it.</p>
-      <p>The improvement work is priced differently on purpose. I want to be judged on results, not hours booked. If I lead a project and the savings don't materialise, you don't pay for my time — that risk sits with me, not you.</p>
+      <p>Audit je platený, pretože si vyžaduje skutočný čas na mieste a prináša konkrétny výstup bez ohľadu na to, čo bude ďalej. Táto práca má hodnotu, či už podľa nej začnete konať, alebo nie.</p>
+      <p>Projekt zlepšenia má zámerne inú cenu. Chcem byť hodnotený podľa výsledkov, nie podľa vykázaných hodín. Ak povediem projekt a úspory sa nedostavia, za môj čas neplatíte. Toto riziko nesiem ja, nie vy.</p>
     </div>
   </div>
 </section>
@@ -625,16 +646,17 @@
             <div class="contact-person-name">Lukas Koranda</div>
           </div>
         </div>
-        <h2 style="font-size:26px;">Ready to find the gap? Let's fix it!</h2>
-        <p style="color:var(--text-soft);margin-top:10px;font-size:15px;">Drop me a quick email with your site size and location. We’ll skip the corporate intake forms and get straight to what's slowing your floor down.</p>
+        <h2 style="font-size:26px;">Chcete zistiť, kde máte rezervy? Poďme na to!</h2>
+        <p style="color:var(--text-soft);margin-top:10px;font-size:15px;">Prvá hodinová konzultácia je zadarmo. Napíšte mi krátky e-mail s veľkosťou a umiestnením prevádzky. Vynecháme firemné formuláre a pôjdeme rovno k tomu, čo vašu prevádzku brzdí.</p>
         <div class="contact-list">
-          <div class="contact-row"><span class="k mono">Email</span> <a href="mailto:lukas@korandaconsulting.eu">lukas@korandaconsulting.eu</a></div>
-          <div class="contact-row"><span class="k mono">Phone</span> <a href="tel:+421915703402">+421 915 703 402</a></div>
+          <div class="contact-row"><span class="k mono">E-mail</span> <a href="mailto:lukas@korandaconsulting.eu">lukas@korandaconsulting.eu</a></div>
+          <div class="contact-row"><span class="k mono">Telefón</span> <a href="tel:+421915703402">+421 915 703 402</a></div>
         </div>
       </div>
       <div class="contact-cta">
-        <a class="btn dark" href="mailto:lukas@korandaconsulting.eu?subject=Operations%20assessment%20enquiry&body=Site%20name%20and%20location%3A%0AApprox.%20floor%20area%20(m%C2%B2)%3A%0AWhat%20I'd%20like%20looked%20at%3A%0A">Email for a quote</a>
-        <a class="btn ghost" style="border-color:#d9d3c4;color:var(--ink);" href="tel:+421915703402">Call instead</a>
+        <a class="btn dark" href="mailto:lukas@korandaconsulting.eu?subject=Hodinov%C3%A1%20konzult%C3%A1cia%20zdarma&body=N%C3%A1zov%20a%20miesto%20prev%C3%A1dzky%3A%0D%0APribli%C5%BEn%C3%A1%20plocha%20%28m%C2%B2%29%3A%0D%0A%C4%8Co%20chcem%20prebra%C5%A5%3A%0D%0AKedy%20mi%20to%20vyhovuje%3A%0D%0A">Dohodnúť konzultáciu zdarma</a>
+        <a class="btn ghost" style="border-color:#d9d3c4;color:var(--ink);" href="mailto:lukas@korandaconsulting.eu?subject=Dopyt%20na%20audit%20prev%C3%A1dzky&body=N%C3%A1zov%20a%20miesto%20prev%C3%A1dzky%3A%0D%0APribli%C5%BEn%C3%A1%20plocha%20%28m%C2%B2%29%3A%0D%0ANa%20%C4%8Do%20sa%20zamera%C5%A5%3A%0D%0A">Napísať o ponuku</a>
+        <a class="btn ghost" style="border-color:#d9d3c4;color:var(--ink);" href="tel:+421915703402">Radšej zavolať</a>
       </div>
     </div>
   </div>
@@ -644,20 +666,20 @@
   <div class="wrap">
     <div class="footer-brand">
       <img class="footer-logo" src="images/logo.png" alt="Koranda Consulting">
-      <div class="mono">© <span id="yr"></span> Lukas Koranda — Warehouse Operations Consulting</div>
+      <div class="mono">© <span id="yr"></span> Lukas Koranda — Poradenstvo pre skladové prevádzky</div>
     </div>
-    <div class="mono">Based in Czech & Slovakia · Available for on-site assessments across CEE · <a href="privacy.html">Privacy</a> · <a href="#" id="reopenCookieBar">Cookie settings</a></div>
+    <div class="mono">Česko a Slovensko · Audity na mieste v celej strednej a východnej Európe · <a href="privacy.html">Ochrana osobných údajov</a> · <a href="#" id="reopenCookieBar">Nastavenia cookies</a></div>
   </div>
 </footer>
 
 <div class="cookie-bar" id="cookieBar" style="display:none;">
   <div class="wrap">
     <p>
-      This site currently uses only strictly necessary technology to run, and no analytics or advertising cookies. If that changes in the future, this preference is where you'll be able to control it. See our <a href="privacy.html">Privacy Notice</a> for details.
+      Táto stránka zatiaľ používa len technológie nevyhnutné na svoju prevádzku a žiadne analytické ani reklamné cookies. Ak sa to v budúcnosti zmení, svoje nastavenie budete môcť upraviť práve tu. Podrobnosti nájdete v <a href="privacy.html">zásadách ochrany osobných údajov</a>.
     </p>
     <div class="cookie-bar-actions">
-      <a class="btn ghost" href="#" id="cookieDecline">Decline</a>
-      <a class="btn" href="#" id="cookieAccept">Accept</a>
+      <a class="btn ghost" href="#" id="cookieDecline">Odmietnuť</a>
+      <a class="btn" href="#" id="cookieAccept">Prijať</a>
     </div>
   </div>
 </div>
