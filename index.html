@@ -225,6 +225,11 @@
   .price-amount{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:var(--ink);}
   .price-amount span{font-size:14px;font-weight:500;color:var(--text-soft);}
   .price-note{font-size:12px;color:var(--text-soft);}
+  .price-scope{
+    margin-top:22px;font-size:15px;color:var(--text);
+    background:#fff;border-left:3px solid var(--amber);padding:14px 16px;
+  }
+  .price-scope strong{color:var(--ink);}
   .assessment-footnote{
     margin-top:18px;font-size:13.5px;color:var(--text-soft);
     border-left:3px solid var(--text-soft);padding-left:14px;
@@ -287,6 +292,7 @@
     text-transform:uppercase;color:var(--text-soft);width:64px;flex:none;
   }
   .contact-cta{display:flex;flex-direction:column;gap:10px;}
+  .contact-cta .btn{text-align:center;}
 
   footer{padding:30px 0;border-top:1px solid #e2ddd0;}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-soft);flex-wrap:wrap;gap:8px;}
@@ -379,7 +385,7 @@
         <a href="cz.html">CZ</a>
         <a href="sk.html">SK</a>
       </div>
-      <a class="btn" href="#contact">Request a quote</a>
+      <a class="btn" href="#contact">Free consultation</a>
     </div>
   </div>
 </header>
@@ -393,7 +399,8 @@
       <h1>Find what's costing your operation money — <em>then fix it.</em></h1>
       <p class="lede">I assess warehouse and depot operations, flag exactly where efficiency is leaking, and — if you want — lead the improvement project myself. You only pay for that second part if it saves you money.</p>
       <div class="hero-ctas">
-        <a class="btn" href="#assessment">See assessment pricing</a>
+        <a class="btn" href="#contact">Book a free 1-hour consultation</a>
+        <a class="btn ghost" href="#assessment">See assessment pricing</a>
         <a class="btn ghost" href="#improvement">How the success fee works</a>
       </div>
       <div class="stat-row">
@@ -540,6 +547,10 @@
       </div>
     </div>
 
+    <div class="price-scope">
+      <strong>The prices above are for a warehouse or depot operations assessment.</strong> Do you run an e-shop or another retail business and need your processes assessed? We set the price individually after your <a href="#contact">free first consultation</a>.
+    </div>
+
     <div class="assessment-footnote">
       Pricing and workload estimations are based on operational floor area and cover the on-site assessment and a comprehensive written report. If needed, travel costs are added on top, and accommodation may be added for sites that require an overnight stay.
     </div>
@@ -636,14 +647,15 @@
           </div>
         </div>
         <h2 style="font-size:26px;">Ready to find the gap? Let's fix it!</h2>
-        <p style="color:var(--text-soft);margin-top:10px;font-size:15px;">Drop me a quick email with your site size and location. We’ll skip the corporate intake forms and get straight to what's slowing your floor down.</p>
+        <p style="color:var(--text-soft);margin-top:10px;font-size:15px;">Your first one-hour consultation is free. Drop me a quick email with your site size and location. We’ll skip the corporate intake forms and get straight to what's slowing your floor down.</p>
         <div class="contact-list">
           <div class="contact-row"><span class="k mono">Email</span> <a href="mailto:lukas@korandaconsulting.eu">lukas@korandaconsulting.eu</a></div>
           <div class="contact-row"><span class="k mono">Phone</span> <a href="tel:+421915703402">+421 915 703 402</a></div>
         </div>
       </div>
       <div class="contact-cta">
-        <a class="btn dark" href="mailto:lukas@korandaconsulting.eu?subject=Operations%20assessment%20enquiry&body=Site%20name%20and%20location%3A%0AApprox.%20floor%20area%20(m%C2%B2)%3A%0AWhat%20I'd%20like%20looked%20at%3A%0A">Email for a quote</a>
+        <a class="btn dark" href="mailto:lukas@korandaconsulting.eu?subject=Free%201-hour%20consultation&body=Site%20name%20and%20location%3A%0D%0AApprox.%20floor%20area%20%28m%C2%B2%29%3A%0D%0AWhat%20I%27d%20like%20to%20discuss%3A%0D%0ATimes%20that%20suit%20me%3A%0D%0A">Book a free consultation</a>
+        <a class="btn ghost" style="border-color:#d9d3c4;color:var(--ink);" href="mailto:lukas@korandaconsulting.eu?subject=Operations%20assessment%20enquiry&body=Site%20name%20and%20location%3A%0AApprox.%20floor%20area%20(m%C2%B2)%3A%0AWhat%20I'd%20like%20looked%20at%3A%0A">Email for a quote</a>
         <a class="btn ghost" style="border-color:#d9d3c4;color:var(--ink);" href="tel:+421915703402">Call instead</a>
       </div>
     </div>
