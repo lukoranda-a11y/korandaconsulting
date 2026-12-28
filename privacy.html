@@ -84,7 +84,7 @@
   p, li{color:var(--text-soft);font-size:15.5px;}
   p + p{margin-top:12px;}
   ul{padding-left:20px;margin:10px 0;display:flex;flex-direction:column;gap:6px;}
-  .table-wrap{border:1px solid #e2ddd0;border-radius:3px;overflow:hidden;margin-top:14px;background:#fff;}
+  .table-wrap{border:1px solid #e2ddd0;border-radius:3px;overflow-x:auto;margin-top:14px;background:#fff;}
   table{width:100%;border-collapse:collapse;font-size:14px;}
   th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #eee;}
   th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-soft);background:var(--paper-2);}
@@ -93,84 +93,256 @@
   footer{padding:30px 0;border-top:1px solid #e2ddd0;}
   footer .inner{max-width:1100px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-soft);flex-wrap:wrap;gap:8px;}
 
+  /* ---------- LANGUAGES: only the chosen one is shown ---------- */
+  .lang{display:none;}
+  html[lang="en"] .lang[lang="en"],
+  html[lang="cs"] .lang[lang="cs"],
+  html[lang="sk"] .lang[lang="sk"]{display:revert;}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .lang-switch{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:3px;padding:2px;}
+  .lang-switch a{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;
+    color:#9db2c1;padding:5px 8px;border-radius:2px;text-decoration:none;
+  }
+  html[lang="en"] .lang-switch a[data-lang="en"],
+  html[lang="cs"] .lang-switch a[data-lang="cs"],
+  html[lang="sk"] .lang-switch a[data-lang="sk"]{background:var(--amber);color:var(--ink);font-weight:600;}
+
   @media (max-width:640px){
     h1{font-size:26px;}
+    header.nav .inner{flex-wrap:wrap;row-gap:8px;}
+    .nav-brand{order:2;width:100%;}
+    .nav-right{order:1;width:100%;justify-content:space-between;}
   }
 </style>
+<script>
+// Language comes from the address: privacy.html (EN), ?lang=cz, ?lang=sk
+(function(){
+  var m = /[?&]lang=(\w+)/.exec(window.location.search);
+  var l = m ? m[1].toLowerCase() : 'en';
+  document.documentElement.lang = (l === 'cz' || l === 'cs') ? 'cs' : (l === 'sk' ? 'sk' : 'en');
+})();
+</script>
 </head>
 <body>
 
 <header class="nav">
   <div class="inner">
-    <a class="nav-brand" href="/"><span class="dot"></span>LUKAS KORANDA — OPS CONSULTING</a>
-    <a class="btn ghost" href="/">Back to site</a>
+    <a class="nav-brand home" href="/"><span class="dot"></span>LUKAS KORANDA — OPS CONSULTING</a>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <a href="privacy.html" data-lang="en">EN</a>
+        <a href="privacy.html?lang=cz" data-lang="cs">CZ</a>
+        <a href="privacy.html?lang=sk" data-lang="sk">SK</a>
+      </div>
+      <a class="btn ghost home" href="/"><span class="lang" lang="en">Back to site</span><span class="lang" lang="cs">Zpět na web</span><span class="lang" lang="sk">Späť na web</span></a>
+    </div>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-    <div class="eyebrow">Legal</div>
-    <h1>Privacy Notice</h1>
-    <div class="updated mono">Last updated: <span id="lastUpdated"></span></div>
 
-    <section>
-      <h2>What this page covers</h2>
-      <p>This notice explains what happens to your data when you visit korandaconsulting.eu, and what the cookie preference on this site actually controls.</p>
-    </section>
+    <!-- ===== EN ===== -->
+    <div class="lang" lang="en">
+      <div class="eyebrow">Legal</div>
+      <h1>Privacy Notice</h1>
+      <div class="updated mono">Last updated: 28 December 2026</div>
 
-    <section>
-      <h2>Cookies and similar technology</h2>
-      <p>This site currently does not use analytics, advertising, or tracking cookies of any kind. The only browser storage in use is a single, strictly necessary preference that remembers whether you've dismissed the cookie notice — this does not identify you and is not shared with anyone.</p>
-      <p>If that changes in the future (for example, if analytics is added to understand how the site is used), this page will be updated first, and the cookie banner will ask for your consent before anything non-essential runs.</p>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Duration</th></tr>
-          <tr><td>kc_cookie_consent</td><td>Remembers your cookie preference</td><td>Strictly necessary (local storage)</td><td>Until cleared by you</td></tr>
-        </table>
-      </div>
-    </section>
+      <section>
+        <h2>What this page covers</h2>
+        <p>This notice explains what happens to your data when you visit korandaconsulting.eu or contact me, and what the cookie preference on this site actually controls.</p>
+      </section>
 
-    <section>
-      <h2>Third-party services</h2>
-      <p>This site loads fonts from Google Fonts to display correctly. Loading these fonts may involve your device contacting Google's servers directly.</p>
-    </section>
+      <section>
+        <h2>Who is responsible for your data</h2>
+        <p>The data controller is Lukas Koranda. You can reach me at <a href="mailto:lukas@korandaconsulting.eu">lukas@korandaconsulting.eu</a> or <a href="tel:+421915703402">+421 915 703 402</a>.</p>
+      </section>
 
-    <section>
-      <h2>Contact / enquiry emails</h2>
-      <p>If you email lukas@korandaconsulting.eu or call the number listed on this site, any information you choose to share (e.g. site details, floor area, contact info) is used only to respond to your enquiry and is not passed to third parties or used for marketing without your separate, explicit consent.</p>
-    </section>
+      <section>
+        <h2>Cookies and similar technology</h2>
+        <p>This site currently does not use analytics, advertising, or tracking cookies of any kind. The only browser storage in use is a single, strictly necessary preference that remembers your choice in the cookie notice — this does not identify you and is not shared with anyone.</p>
+        <p>If that changes in the future (for example, if analytics is added to understand how the site is used), this page will be updated first, and the cookie banner will ask for your consent before anything non-essential runs.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Name</th><th>Purpose</th><th>Type</th><th>Duration</th></tr>
+            <tr><td>kc_cookie_consent</td><td>Remembers your cookie preference</td><td>Strictly necessary (local storage)</td><td>Until cleared by you</td></tr>
+          </table>
+        </div>
+      </section>
 
-    <section>
-      <h2>Your rights</h2>
-      <p>If you're in the EU/EEA, you have the right to access, correct, or request deletion of any personal data held about you, and the right to object to how it's processed. To exercise any of these, just email lukas@korandaconsulting.eu.</p>
-    </section>
+      <section>
+        <h2>Third-party services</h2>
+        <p>This site loads fonts from Google Fonts to display correctly. Your browser contacts Google's servers directly to do this, which means Google receives your IP address.</p>
+        <p>The company that hosts this site may also process technical data, such as your IP address and the time of your visit, to keep the site running and secure.</p>
+      </section>
 
-    <section>
-      <h2>Changes to this notice</h2>
-      <p>If the tools or services used on this site change — for example, if analytics or additional third-party embeds are added — this page and the cookie banner will be updated to reflect that before those changes go live.</p>
-    </section>
+      <section>
+        <h2>Contact and enquiry emails</h2>
+        <p>If you email me or call the number listed on this site, I use the information you choose to share (e.g. site details, floor area, contact info) only to respond to your enquiry and prepare a possible offer. The legal basis is taking steps at your request before a contract, or my legitimate interest in answering you.</p>
+        <p>I do not use your information for marketing without your separate, explicit consent. I do not pass it to anyone else, except the providers that technically run my email, and where the law requires it.</p>
+        <p>I keep it only as long as needed to deal with your enquiry and any work that follows from it, or as long as the law requires.</p>
+      </section>
 
-    <section>
-      <h2>Manage your cookie preference</h2>
-      <p><a href="index.html#" id="reopenCookieBarFromPrivacy">Click here to reopen the cookie preference banner</a> and change your choice at any time.</p>
-    </section>
+      <section>
+        <h2>Your rights</h2>
+        <p>Under the GDPR you have the right to access, correct or delete your personal data, to restrict or object to its processing, to receive it in a portable format, and to withdraw any consent at any time. To exercise any of these, just email <a href="mailto:lukas@korandaconsulting.eu">lukas@korandaconsulting.eu</a>.</p>
+        <p>You can also lodge a complaint with a data protection authority: in Slovakia the Úrad na ochranu osobných údajov SR, in Czechia the Úřad pro ochranu osobních údajů, or the authority in your own EU country.</p>
+      </section>
+
+      <section>
+        <h2>Changes to this notice</h2>
+        <p>If the tools or services used on this site change — for example, if analytics or additional third-party embeds are added — this page and the cookie banner will be updated to reflect that before those changes go live.</p>
+      </section>
+
+      <section>
+        <h2>Manage your cookie preference</h2>
+        <p><a href="/" class="reopen">Click here to reopen the cookie preference banner</a> and change your choice at any time.</p>
+      </section>
+    </div>
+
+    <!-- ===== CS ===== -->
+    <div class="lang" lang="cs">
+      <div class="eyebrow">Právní informace</div>
+      <h1>Zásady ochrany osobních údajů</h1>
+      <div class="updated mono">Poslední aktualizace: 28. prosince 2026</div>
+
+      <section>
+        <h2>Čeho se tato stránka týká</h2>
+        <p>Zde se dozvíte, co se děje s vašimi údaji, když navštívíte korandaconsulting.eu nebo mě kontaktujete, a co přesně ovlivňuje nastavení cookies na tomto webu.</p>
+      </section>
+
+      <section>
+        <h2>Kdo za vaše údaje odpovídá</h2>
+        <p>Správcem osobních údajů je Lukas Koranda. Zastihnete mě na <a href="mailto:lukas@korandaconsulting.eu">lukas@korandaconsulting.eu</a> nebo na čísle <a href="tel:+421915703402">+421 915 703 402</a>.</p>
+      </section>
+
+      <section>
+        <h2>Cookies a podobné technologie</h2>
+        <p>Tento web v současnosti nepoužívá žádné analytické, reklamní ani sledovací cookies. V prohlížeči se ukládá jediný, nezbytně nutný údaj, který si pamatuje vaši volbu v oznámení o cookies. Neidentifikuje vás a s nikým se nesdílí.</p>
+        <p>Pokud se to v budoucnu změní (například přibude analytika, která ukáže, jak se web používá), nejdřív se aktualizuje tato stránka a lišta cookies vás požádá o souhlas dříve, než se spustí cokoli, co není nezbytné.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Název</th><th>Účel</th><th>Typ</th><th>Doba uložení</th></tr>
+            <tr><td>kc_cookie_consent</td><td>Pamatuje si vaši volbu ohledně cookies</td><td>Nezbytně nutné (místní úložiště)</td><td>Dokud je nesmažete</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Služby třetích stran</h2>
+        <p>Aby se web správně zobrazoval, načítá písma ze služby Google Fonts. Váš prohlížeč se přitom připojuje přímo k serverům společnosti Google, která tak získá vaši IP adresu.</p>
+        <p>Technické údaje, například IP adresu a čas návštěvy, může zpracovávat i poskytovatel hostingu, aby zajistil provoz a bezpečnost webu.</p>
+      </section>
+
+      <section>
+        <h2>Kontakt a e-mailové poptávky</h2>
+        <p>Pokud mi napíšete nebo zavoláte na číslo uvedené na tomto webu, použiji informace, které mi sdělíte (např. údaje o provozu, plochu, kontakt), jen k vyřízení vaší poptávky a přípravě případné nabídky. Právním základem je provedení opatření před uzavřením smlouvy na vaši žádost, případně můj oprávněný zájem odpovědět vám.</p>
+        <p>Bez vašeho samostatného a výslovného souhlasu nepoužívám vaše údaje k marketingu. Nikomu dalšímu je nepředávám, s výjimkou poskytovatelů, kteří technicky zajišťují můj e-mail, a případů, kdy to vyžaduje zákon.</p>
+        <p>Údaje uchovávám jen po dobu nutnou k vyřízení poptávky a navazující spolupráce, nebo po dobu, kterou stanoví zákon.</p>
+      </section>
+
+      <section>
+        <h2>Vaše práva</h2>
+        <p>Podle GDPR máte právo na přístup ke svým osobním údajům, na jejich opravu nebo výmaz, na omezení zpracování, právo vznést námitku proti zpracování, právo na přenositelnost údajů a právo kdykoli odvolat udělený souhlas. Stačí napsat na <a href="mailto:lukas@korandaconsulting.eu">lukas@korandaconsulting.eu</a>.</p>
+        <p>Můžete také podat stížnost u dozorového úřadu: v Česku u Úřadu pro ochranu osobních údajů, na Slovensku u Úradu na ochranu osobných údajov SR, případně u úřadu ve vaší zemi EU.</p>
+      </section>
+
+      <section>
+        <h2>Změny těchto zásad</h2>
+        <p>Pokud se nástroje nebo služby používané na tomto webu změní, například přibude analytika nebo další obsah třetích stran, tato stránka i lišta cookies se aktualizují ještě před spuštěním těchto změn.</p>
+      </section>
+
+      <section>
+        <h2>Změna nastavení cookies</h2>
+        <p><a href="cz.html" class="reopen">Kliknutím sem znovu otevřete lištu s nastavením cookies</a> a svou volbu můžete kdykoli změnit.</p>
+      </section>
+    </div>
+
+    <!-- ===== SK ===== -->
+    <div class="lang" lang="sk">
+      <div class="eyebrow">Právne informácie</div>
+      <h1>Zásady ochrany osobných údajov</h1>
+      <div class="updated mono">Posledná aktualizácia: 28. decembra 2026</div>
+
+      <section>
+        <h2>Čoho sa táto stránka týka</h2>
+        <p>Tu sa dozviete, čo sa deje s vašimi údajmi, keď navštívite korandaconsulting.eu alebo ma kontaktujete, a čo presne ovplyvňuje nastavenie cookies na tomto webe.</p>
+      </section>
+
+      <section>
+        <h2>Kto za vaše údaje zodpovedá</h2>
+        <p>Prevádzkovateľom osobných údajov je Lukas Koranda. Zastihnete ma na <a href="mailto:lukas@korandaconsulting.eu">lukas@korandaconsulting.eu</a> alebo na čísle <a href="tel:+421915703402">+421 915 703 402</a>.</p>
+      </section>
+
+      <section>
+        <h2>Cookies a podobné technológie</h2>
+        <p>Tento web v súčasnosti nepoužíva žiadne analytické, reklamné ani sledovacie cookies. V prehliadači sa ukladá jediný, nevyhnutne potrebný údaj, ktorý si pamätá vašu voľbu v oznámení o cookies. Neidentifikuje vás a s nikým sa nezdieľa.</p>
+        <p>Ak sa to v budúcnosti zmení (napríklad pribudne analytika, ktorá ukáže, ako sa web používa), najprv sa aktualizuje táto stránka a lišta cookies vás požiada o súhlas skôr, než sa spustí čokoľvek, čo nie je nevyhnutné.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Názov</th><th>Účel</th><th>Typ</th><th>Doba uloženia</th></tr>
+            <tr><td>kc_cookie_consent</td><td>Pamätá si vašu voľbu týkajúcu sa cookies</td><td>Nevyhnutne potrebné (lokálne úložisko)</td><td>Kým ich nevymažete</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Služby tretích strán</h2>
+        <p>Aby sa web správne zobrazoval, načítava písma zo služby Google Fonts. Váš prehliadač sa pritom pripája priamo k serverom spoločnosti Google, ktorá tak získa vašu IP adresu.</p>
+        <p>Technické údaje, napríklad IP adresu a čas návštevy, môže spracúvať aj poskytovateľ hostingu, aby zabezpečil prevádzku a bezpečnosť webu.</p>
+      </section>
+
+      <section>
+        <h2>Kontakt a e-mailové dopyty</h2>
+        <p>Ak mi napíšete alebo zavoláte na číslo uvedené na tomto webe, použijem informácie, ktoré mi poskytnete (napr. údaje o prevádzke, plochu, kontakt), len na vybavenie vášho dopytu a prípravu prípadnej ponuky. Právnym základom je vykonanie opatrení pred uzatvorením zmluvy na vašu žiadosť, prípadne môj oprávnený záujem odpovedať vám.</p>
+        <p>Bez vášho samostatného a výslovného súhlasu nepoužívam vaše údaje na marketing. Nikomu ďalšiemu ich neposkytujem, s výnimkou poskytovateľov, ktorí technicky zabezpečujú môj e-mail, a prípadov, keď to vyžaduje zákon.</p>
+        <p>Údaje uchovávam len na čas potrebný na vybavenie dopytu a nadväzujúcej spolupráce, alebo na čas, ktorý stanovuje zákon.</p>
+      </section>
+
+      <section>
+        <h2>Vaše práva</h2>
+        <p>Podľa GDPR máte právo na prístup k svojim osobným údajom, na ich opravu alebo vymazanie, na obmedzenie spracúvania, právo namietať proti spracúvaniu, právo na prenosnosť údajov a právo kedykoľvek odvolať udelený súhlas. Stačí napísať na <a href="mailto:lukas@korandaconsulting.eu">lukas@korandaconsulting.eu</a>.</p>
+        <p>Môžete tiež podať sťažnosť dozornému orgánu: na Slovensku Úradu na ochranu osobných údajov SR, v Česku Úřadu pro ochranu osobních údajů, prípadne úradu vo vašej krajine EÚ.</p>
+      </section>
+
+      <section>
+        <h2>Zmeny týchto zásad</h2>
+        <p>Ak sa nástroje alebo služby používané na tomto webe zmenia, napríklad pribudne analytika alebo ďalší obsah tretích strán, táto stránka aj lišta cookies sa aktualizujú ešte pred spustením týchto zmien.</p>
+      </section>
+
+      <section>
+        <h2>Zmena nastavenia cookies</h2>
+        <p><a href="sk.html" class="reopen">Kliknutím sem znova otvoríte lištu s nastavením cookies</a> a svoju voľbu môžete kedykoľvek zmeniť.</p>
+      </section>
+    </div>
   </div>
 </main>
 
 <footer>
   <div class="inner">
-    <div class="mono">© <span id="yr"></span> Lukas Koranda — Warehouse Operations Consulting</div>
-    <div class="mono">Based in Slovakia · <a href="/">korandaconsulting.eu</a></div>
+    <div class="mono">© <span id="yr"></span> Lukas Koranda — <span class="lang" lang="en">Warehouse Operations Consulting</span><span class="lang" lang="cs">Poradenství pro skladové provozy</span><span class="lang" lang="sk">Poradenstvo pre skladové prevádzky</span></div>
+    <div class="mono"><span class="lang" lang="en">Based in Czech & Slovakia</span><span class="lang" lang="cs">Česko a Slovensko</span><span class="lang" lang="sk">Česko a Slovensko</span> · <a class="home" href="/">korandaconsulting.eu</a></div>
   </div>
 </footer>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
-document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
-document.getElementById('reopenCookieBarFromPrivacy').addEventListener('click', function(e){
-  e.preventDefault();
-  try { localStorage.removeItem('kc_cookie_consent'); } catch(err){}
-  window.location.href = 'index.html';
+
+var lang = document.documentElement.lang;
+var home = { en: '/', cs: 'cz.html', sk: 'sk.html' }[lang];
+document.title = {
+  en: 'Privacy Notice — Lukas Koranda',
+  cs: 'Zásady ochrany osobních údajů — Lukas Koranda',
+  sk: 'Zásady ochrany osobných údajov — Lukas Koranda'
+}[lang];
+document.querySelectorAll('a.home').forEach(function(a){ a.href = home; });
+
+// Clears the saved choice and returns to the main page, where the banner shows again
+document.querySelectorAll('a.reopen').forEach(function(a){
+  a.addEventListener('click', function(){
+    try { localStorage.removeItem('kc_cookie_consent'); } catch(err){}
+  });
 });
 </script>
 </body>
